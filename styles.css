@@ -320,6 +320,131 @@ strong { font-weight: 600; color: var(--ink); }
 }
 
 /* ==========================================================================
+   Video
+   ========================================================================== */
+
+.video {
+    padding: var(--section-pad) 0;
+    background: var(--dark);
+}
+
+.video-header {
+    max-width: 720px;
+    margin-bottom: 36px;
+}
+
+.video-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+}
+
+.video h2 {
+    color: var(--white);
+    margin-bottom: 16px;
+}
+
+.video-header p:not(.video-label) {
+    font-size: 17px;
+    color: rgba(255,255,255,0.7);
+}
+
+.video-header strong {
+    color: var(--white);
+}
+
+.video-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 40px;
+    align-items: start;
+}
+
+.video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 4px;
+    overflow: hidden;
+    scroll-margin-top: 16px;
+}
+
+.video-frame iframe,
+.video-poster,
+.video-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-poster img {
+    object-fit: cover;
+}
+
+.video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    transform: translate(-50%, -50%);
+    background: var(--ink);
+    color: var(--white);
+    border-radius: 9999px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    transition: background 0.2s;
+}
+
+.video-poster:hover .video-play {
+    background: var(--accent);
+}
+
+.video a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+.video-chapters h3 {
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
+.video-chapters ol {
+    list-style: none;
+}
+
+.video-chapters li + li {
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.video-chapters a {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 8px;
+    padding: 9px 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+}
+
+.video-chapters a:hover {
+    color: var(--white);
+}
+
+.video-time {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
    Audience
    ========================================================================== */
 
@@ -861,6 +986,11 @@ strong { font-weight: 600; color: var(--ink); }
         grid-template-columns: 1fr;
     }
 
+    .video-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
     .audience-grid {
         grid-template-columns: 1fr;
     }
@@ -990,6 +1120,11 @@ strong { font-weight: 600; color: var(--ink); }
 
     .review {
         padding: 20px;
+    }
+
+    .video-play {
+        width: 52px;
+        height: 52px;
     }
 
     .game-screenshots {

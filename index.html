@@ -112,6 +112,21 @@
       ]
     }
     </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "name": "How a Holding Company Works (15 Years in 10 Minutes)",
+      "description": "Follow Bucket Group, a fictional holding company, as it grows from $13.5 million to nearly $120 million in annual revenue over 15 years. Adapted from Chapter V and the Bucket Group bonus chapter of The Holdco Guide by Peter Kang.",
+      "thumbnailUrl": "https://www.holdcoguide.com/bucket-group-video.jpg",
+      "uploadDate": "2026-12-15T15:12:26Z",
+      "duration": "PT10M15S",
+      "url": "https://www.youtube.com/watch?v=CiqFXYbJ0WM",
+      "embedUrl": "https://www.youtube.com/embed/CiqFXYbJ0WM",
+      "author": { "@type": "Person", "name": "Peter Kang", "url": "https://www.peterkang.com" }
+    }
+    </script>
 </head>
 <body>
     <!-- Hero -->
@@ -166,6 +181,42 @@
                 <li>Ring-fence operational and financial risk to protect the broader system</li>
                 <li>Evaluate opportunities across services, software, industrials, and more</li>
             </ul>
+        </div>
+    </section>
+
+    <!-- Video -->
+    <section class="video" id="video">
+        <div class="container">
+            <div class="video-header reveal">
+                <p class="video-label">Watch &middot; 10 minutes</p>
+                <h2>Follow Bucket Group for 15 years</h2>
+                <p>Bucket Group is the fictional holding company in <strong>The Holdco Guide</strong>. It starts with three businesses: a digital agency, a plumbing company, and a training software company.</p>
+                <p>This video is adapted from Chapter V and the Bucket Group bonus chapter. It follows the founders as they buy businesses, bring in an investor, and sell their largest company. Annual revenue grows from $13.5 million to nearly $120 million, but in year nine, cash flow per share is half what it was in year one.</p>
+            </div>
+            <div class="video-layout reveal">
+                <div class="video-frame" id="video-frame">
+                    <a href="https://www.youtube.com/watch?v=CiqFXYbJ0WM" class="video-poster" data-start="0" target="_blank" rel="noopener" aria-label="Play video: How a Holding Company Works (15 Years in 10 Minutes)">
+                        <img src="bucket-group-video.jpg" alt="" width="1280" height="720" loading="lazy">
+                        <span class="video-play" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        </span>
+                    </a>
+                </div>
+                <div class="video-chapters">
+                    <h3>In this video</h3>
+                    <ol>
+                        <li><a href="https://www.youtube.com/watch?v=CiqFXYbJ0WM&amp;t=0s" data-start="0" target="_blank" rel="noopener"><span class="video-time">0:00</span><span>What is a holding company?</span></a></li>
+                        <li><a href="https://www.youtube.com/watch?v=CiqFXYbJ0WM&amp;t=39s" data-start="39" target="_blank" rel="noopener"><span class="video-time">0:39</span><span>Meet Bucket Group and its first three businesses</span></a></li>
+                        <li><a href="https://www.youtube.com/watch?v=CiqFXYbJ0WM&amp;t=65s" data-start="65" target="_blank" rel="noopener"><span class="video-time">1:05</span><span>How to allocate $1.22 million</span></a></li>
+                        <li><a href="https://www.youtube.com/watch?v=CiqFXYbJ0WM&amp;t=118s" data-start="118" target="_blank" rel="noopener"><span class="video-time">1:58</span><span>Tuck-ins, bolt-ons, and opening a new branch</span></a></li>
+                        <li><a href="https://www.youtube.com/watch?v=CiqFXYbJ0WM&amp;t=242s" data-start="242" target="_blank" rel="noopener"><span class="video-time">4:02</span><span>Would you sell Pail for $75.9 million?</span></a></li>
+                        <li><a href="https://www.youtube.com/watch?v=CiqFXYbJ0WM&amp;t=287s" data-start="287" target="_blank" rel="noopener"><span class="video-time">4:47</span><span>What happened to cash flow per share?</span></a></li>
+                        <li><a href="https://www.youtube.com/watch?v=CiqFXYbJ0WM&amp;t=308s" data-start="308" target="_blank" rel="noopener"><span class="video-time">5:08</span><span>How AI disrupted CourseKit</span></a></li>
+                        <li><a href="https://www.youtube.com/watch?v=CiqFXYbJ0WM&amp;t=444s" data-start="444" target="_blank" rel="noopener"><span class="video-time">7:24</span><span>Buying Coldline for $36 million</span></a></li>
+                        <li><a href="https://www.youtube.com/watch?v=CiqFXYbJ0WM&amp;t=547s" data-start="547" target="_blank" rel="noopener"><span class="video-time">9:07</span><span>Year 15 results</span></a></li>
+                    </ol>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -378,6 +429,30 @@
             });
         }, { threshold: 0.15 });
         els.forEach(function(el) { observer.observe(el); });
+    })();
+    </script>
+
+    <!-- Video: load the YouTube player only when someone presses play or picks a chapter -->
+    <script>
+    (function() {
+        var frame = document.getElementById('video-frame');
+        document.querySelectorAll('.video [data-start]').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+                e.preventDefault();
+                var player = document.createElement('iframe');
+                player.src = 'https://www.youtube-nocookie.com/embed/CiqFXYbJ0WM?autoplay=1&rel=0&playsinline=1&start=' + link.dataset.start;
+                player.title = 'How a Holding Company Works (15 Years in 10 Minutes)';
+                player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+                player.referrerPolicy = 'strict-origin-when-cross-origin';
+                player.allowFullscreen = true;
+                frame.replaceChildren(player);
+                player.focus({ preventScroll: true });
+                if (frame.getBoundingClientRect().top < 0) {
+                    frame.scrollIntoView({ block: 'start' });
+                }
+            });
+        });
     })();
     </script>
 </body>
